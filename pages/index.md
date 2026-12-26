@@ -538,7 +538,7 @@ Toute opération secrète sur un corps céleste sur lequel cette organisation po
 ##### Réseau de contrebandiers
         
 Quand cette organisation opère une ligne commerciale entre deux corps célestes, le niveau de renseignement sur chaque corps est égal au niveau de renseignement le plus élevé des deux corps, limité par le nombre de vaisseaux dans la ligne.
-Le volume transporté par chaque vaisseau est réduit de 5%.
+La capacité transporté par chaque vaisseau de commerce est réduite de 5%.
         
 ##### Too big to fail
         
@@ -560,7 +560,7 @@ Le taux des intérêts payés par cette organisation est réduit de 3% (réducti
         
 ##### Logistique en flux tendu
         
-La quantité de carburant nécessaire au fonctionnement des vaisseaux de transport est réduite de 10% (minimum 1) et le volume transporté part ceux ci est augmenté de 5%. Changer la répartition des vaisseaux d'une ligne commerciale coûte une action à l'organisation qui l'opère.
+La quantité de carburant nécessaire au fonctionnement des vaisseaux de commerce est réduite de 10% (minimum 1) et la capacité transportée par ceux ci est augmenté de 10%. Changer la répartition des vaisseaux d'une ligne commerciale coûte une action à l'organisation qui l'opère.
 
 ### Contrôle des organisations
 
@@ -644,7 +644,7 @@ Les gisement sont considérés comme non épuisables mais la quantité de ressou
 ## Corps célestes
 
 Les corps célestes sont là où les organisations extraient leurs ressources.
-Ces objets, normalement en mouvement sont ici considérés comme fixe du point de vue de la distance entre ceux ci pour les usages du jeu (en particulier les vaisseau de commerce et leur consommation de carburant).
+Ces objets, normalement en mouvement sont ici considérés comme fixe du point de vue de la distance entre ceux ci pour les usages du jeu (en particulier les vaisseaux de commerce et leur consommation de carburant).
 
 ### Fonctionnement d'un corps céleste
 
@@ -680,6 +680,8 @@ Les différents corps du système solaire accessibles sont:
 - Vesta (7 cases, exposition solaire nulle)
 - Terra (pas de surface exploitable)
 <!-- - Europe (37 cases, exposition solaire nulle) Réservée pour les projets objectif spécial-->
+<!-- TODO Rhea 19 cases -->
+<!-- TODO Eris 19 cases -->
 
 ### Distances entre corps du système solaire
 
@@ -1123,22 +1125,50 @@ Ensuite, de manière à introduire une forme de retour à un équilibre dans le 
 
 ## Commerce interplanétaire
 
+### Lignes commerciales
+
+Les organisations peuvent établir des lignes commerciales entre les différents corps du système solaire.
+L'établissement d'une telle ligne permet des échanges de ressources entre différents marchés locaux.
+Une organisation peut, lors de son tour, utiliser une action pour établir une ligne en choisissant deux corps du système solaire et pour chaque corps des ressources à y acheter (pour les vendre sur l'autre corps).
+
+Il est ensuite possible d'affecter à une ligne commerciale des vaisseaux pour réaliser le transport. L'ensemble des vaisseaux affectés à une ligne donne la capacité de marchandises déplacé par la ligne (la somme des capacités de chaque vaisseau) ainsi que la consommation en carburant de la ligne (la somme des consommations de chaque vaisseau).
+À chaque tour, la ligne commerciale achète dans les marchés des extrémités les ressources et les revend à l'autre extrémité. Le carburant nécessaire est acheté à l'extrémité où il est le moins cher.
+
+Pour un trajet donné, la capacité réelle de transport d'un vaisseau est: $\frac{\text{capacité effective du vaisseau}}{\text{durée du trajet}}$
+
+Un vaisseau plus rapide fera plus d'aller-retour sur la durée d'un tour, ce qui explique que la capacité augmente quand la durée du trajet se réduit. Cependant cela se fait au prix d'une dépense plus importante de carburant. 
+
+La consommation $c$ de carburant étant donnée par:
+$c = \frac{\text{coût propre du trajet}^{2}}{\text{durée du trajet}}\times \text{consommation effective}$
+Le coût propre d'un trajet et la durée de celui ci sont donnée par la carte du système solaire.
+
+Il est possible d'ajouter gratuitement des vaisseaux à une ligne ou bien de changer les ressources achetées et vendues aux deux extrémités, mais pour changer ces extrémités, il est nécessaire de recréer une ligne.
+
+Une ligne commerciale à laquelle plus aucun vaisseau n'est affecté disparaît.
+
+À chaque tour, chaque vaisseau dans une ligne a une chance sur 10 d'être endommagé. Dans ce cas, celui ci prend un niveau d'usage. Chaque niveau d'usage réduit sa capacité de 100 et l'efficacité énergétique de son moteur de 1. Si l'une où l'autre atteint 0, le vaisseau disparait et l'organisation qui le possédait récupère $(75-10\times\text{niveau d'usage})$% des ressources nécessaires à sa construction, immédiatement vendues à l'extrémité de la ligne où opérait le vaisseaux où le prix et le plus important. Il est possible de recycler volontairement une vaisseau dont le niveau d'usage est d'au moins 2. Dans ce cas, le vaisseau est décommissionné à une des extrémité au passage de tour, et l'organisation reçoit $(75-5\times\text{niveau d'usage})$% des ressources nécessaires à sa construction.
+
 ### Vaisseaux de transport
 
 Les vaisseaux de transport permettent d'acheminer des ressources entre corps célestes. Ceux ci sont construits par les organisations, sur des corps célestes via un bâtiment spécifique: le chantier spatial.
 
-Un vaisseau est caractérisé par son volume de transport, sa vitesse de base et sa consommation de carburant. La consommation de carburant est exprimée pour une utilisation du vaisseau pendant un tour complet. 
-Pour un trajet donné, le volume de transport et la vitesse de base permettent d'obtenir le volume effectif: $\frac{\text{vitesse de base}\times\text{volume de transport}}{\text{longueur du trajet}}$.
+Un vaisseau est caractérisé par sa capacité de transport, sa masse à vide, sa vitesse et l'efficacité énergétique de son moteur.
+La capacité de transport effective d'un vaisseau est donnée par $\text{capacité de transport}\times \text{vitesse}$.
+La consommation effective de carburant est donnée par $\frac{(\text{capacité de transport}+\text{masse à vide}\times vitesse}{\text efficacité énergétique du moteur}$.
 
-Un vaisseau plus rapide fera plus d'aller-retour sur la durée d'un tour, ce qui explique que la vitesse permette d'augmenter le volume effectif. Cependant cela se fait au prix d'une dépense plus importante de carburant.
+La quantité de ressources transportées et de carburant consommées réellement dépendent du trajet effectué par le vaisseau. Chaque trajet est caractérisé par sa durée et la quantité de carburant nécessaire pour le réaliser.
 
-Il y a deux modèles de vaisseaux disponibles ayant un volume effectif similaire:
+Il y a deux modèles de vaisseaux disponibles:
 
--   Le courrier, peu cher à construire (100 énergie, 1000 métaux légers, 100 métaux nobles, 100 composants électroniques, 200 travail), consommation de carburant faible (100 unités), volume faible (500 unités), vitesse de base importante (500). Le volume effectif est donc de 250 000.
--   Le cargo, assez cher à construire (800 énergie, 8000 métaux légers, 800 métaux nobles, 100 composants électroniques, 1600 travail), consommation de carburant haute (500 unités), volume très important(20 000 unités), vitesse de base faible (100). Le volume effectif est donc de 2 000 000.
+-   Le courrier, peu cher à construire (200 énergie, 2000 métaux légers, 100 métaux nobles, 100 composants électroniques, 400 travail), capacité de transport faible (500), masse à vide faible (250), vitesse importante (5), efficacité énergétique de moteur moyenne (3) pour une capacité effective de 2500 et une consommation effective de 1250.
+-   Le cargo, assez cher à construire (1000 énergie, 10000 métaux légers, 200 métaux nobles, 200 composants électroniques, 1500 travail), capacité de transport très importante (10000), masse à vide moyenne (500), vitesse faible (1), efficacité énergétique de moteur bonne (4) pour une capacité effective de 10000 et une consommation effective de 2625.
 
-Un courrier nécessite un plus faible investissement initial et est viable si le carburant n'est pas prépondérant dans le coût de transport.
-Un cargo nécessite un investissement conséquent mais rend les coûts en carburants plus faibles.
+Un cargo nécessite un investissement conséquent mais rend les coûts en carburants plus faibles, ce qui est crucial pour les trajets longs (coût propre du trajet au carré).
+Un courrier nécessite un plus faible investissement initial et est viable si les gain de ressources sont importants devant les prix du carburant. De plus, les courriers peuvent ajuster leur vitesse de croisière et choisir un des trois modes suivants:
+- Mode normal, fonctionnement par défaut.
+- Mode rapide, la vitesse du vaisseau est augmentée de 2 et l'efficacité énergétique du moteur est réduite de 0.5. Cela réduit la capacité transportée par unité de carburant mais augmente la capacité totale transportée.
+- Mode économie, la vitesse du vaisseau est réduite de 2 et l'efficacité énergétique de son moteur est augmentée de 0.75. Cela augmente la capacité transportée par unité de carburant mais réduit la capacité totale transportée.
+Les courriers sont donc capable de plus de flexibilité que les cargos et peuvent arbitrer entre consommation de carburant et capacité de transport. Ces modes peuvent être modifiés gratuitement à chaque tour.
 
 Une fois un vaisseau de transport construit par une organisation, il peut être affecté à une ligne commerciale de cette organisation, ou bien mis aux enchères où les autres organisations pourront l'acquérir.
 
@@ -1146,33 +1176,11 @@ Une fois un vaisseau de transport construit par une organisation, il peut être 
 
 Chaque vaisseau de transport non affecté à une ligne commerciale peut être mis en vente aux enchères. Sans dépenser d'action, l'organisation qui le possède peut le mettre en vente à un prix fixé à l'avance. Il y reste tant qu'aucune offre n'a été faite.
 
-Certaines technologies permettent de rendre les vaisseaux produits plus efficaces. Ces bonus sont attachés au vaisseau et suivent celui ci lors de sa vente. 
+Certaines technologies permettent de rendre les vaisseaux produits plus efficaces. Ces bonus sont attachés au vaisseau et suivent celui ci lors de sa vente. D'autre n'ont d'effet que sur les vaisseaux opérés actuellement par l'organisation.
 
 Si plusieurs vaisseaux identiques du point de vue de leur caractéristiques sont en vente, une offre ne fera pas de différence entre ces vaisseaux. La résolution des offres se fait de la manière suivante: s'il y a moins d'offres que de vaisseaux en vente, le prix payé est celui décidé par l'organisation qui les a mis en vente. S'il y a plus d'offre que de vaisseaux en vente, seules les offres les plus importantes sont remplies, et le tarif payé est le même pour toutes ces offres: la valeur de l'offre la plus haute n'ayant pas pu être remplie.
 
 En cas d'égalité, il y a tirage au sort.
-
-### Lignes commerciales
-
-Les organisations peuvent établir des lignes commerciales entre les différents corps du système solaire.
-L'établissement d'une telle ligne permet des échanges de ressources entre différents marchés locaux.
-Une organisation peut, lors de son tour, utiliser une action pour établir une ligne en choisissant deux corps du système solaire et pour chaque corps des ressources à y acheter (pour les vendre sur l'autre corps).
-
-Il est ensuite possible d'affecter à une ligne commerciale des vaisseaux pour réaliser le transport. L'ensemble des vaisseaux affectés à une ligne donne le volume effectif de marchandises déplacé par la ligne (la somme des volumes effectifs de chaque vaisseau) ainsi que la consommation en carburant de la ligne (la somme des consommations de chaque vaisseau).
-À chaque tour, la ligne commerciale achète dans les marchés des extrémités les ressources et les revend à l'autre extrémité. Le carburant nécessaire est acheté à l'extrémité où il est le moins cher.
-
-Il est possible d'ajouter gratuitement des vaisseaux à une ligne ou bien de changer les ressources achetées et vendues aux deux extrémités, mais pour changer ces extrémités, il est nécessaire de recréer une ligne.
-
-Une ligne commerciale à laquelle plus aucun vaisseau n'est affecté disparaît.
-
-À chaque tour, chaque vaisseau dans une ligne a une chance sur 30 d'être endommagé. Dans ce cas le vaisseau disparaît et l'organisation reçoit 90% de la valeur des ressources nécessaires à sa construction, qui sont vendues sur le marché à l'extrémité pour laquelle cette valeur est la plus haute.
-
-### Modes de transport
-
-Une ligne commerciale peut opter pour deux modes de transport alternatifs pour s'adapter aux variations des prix des ressources, dont celle du carburant.
-
-- En mode rapide, la vitesse de base des tous les vaisseaux de la ligne (et donc le volume effectif de la ligne) est augmentée de 20% et leur consommation de carburant est augmentée de 30%. Cela réduit le volume transporté par unité de carburant mais augmente le volume total transporté.
-- En mode économe, la vitesse de base de tous les vaisseaux de la ligne (et donc le volume effectif de la ligne) est réduite de 20% et leur consommation de carburant est diminuée de 30%. À l'inverse, cela réduit le volume effectif total mais augmente le nombre d'unités transportées par unité de carburant.
 
 ### Ressources non concernées par le commerce
 
@@ -1343,14 +1351,14 @@ Une opération ciblée et déjà connue (via l'opération de révélation) écho
 ####  Sabotage d'un vaisseau de commerce (temporaire)
 
 Un vaisseau de commerce ciblé est inactif pour $\frac{E}{2}$ tours, arrondi à l'inférieur. Le coût et le niveau de renseignement sont déterminés comme si l'opération avait lieu sur un corps céleste à l'extrémité de la ligne commerciale à laquelle le vaisseau participe.
-- Coût: 200 Travail, 200 composant électronique, 2 carburant.
+- Coût: 200 Travail, 100 composant électronique, 2 carburant.
 - Difficulté de base -1, surveillance de base 0.
 
 ####  Sabotage d'un vaisseau de commerce (définitif)
 
 Un vaisseau de commerce ciblé est détruit.
 Le coût et le niveau de renseignement sont déterminés comme si l'opération avait lieu sur un corps céleste à l'extrémité de la ligne commerciale à laquelle le vaisseau participe.
-- Coût: 100 Travail, 300 composant électronique, 300 carburant.
+- Coût: 100 Travail, 100 composant électronique, 300 carburant.
 - Difficulté de base 3, surveillance de base 2.
 
 ####  Vol des fonds d'une organisation
@@ -1467,7 +1475,7 @@ La capacité d'innovation réduit aussi le coût d'entretien d'une technologie e
 
 - Prérequis: Aucun
 - Nombre d'étapes: 20
-- Effet: Réduction des coûts en carburant des vaisseaux de commerce de 10% et augmentation de la vitesse des vaisseaux de commerce de 10%.
+- Effet: Augmentation de la vitesse des vaisseau de 10% et réduction de leur consommation de carburant de 10%.
 - Nombre d'exemplaires: 1
 
 ##### Protocole d'échange de données ouverts
@@ -1581,28 +1589,35 @@ La capacité d'innovation réduit aussi le coût d'entretien d'une technologie e
 
 - Prérequis: Le niveau précédent s'il existe et Principes avancés d'astrodynamique pour le premier niveau
 - Nombre d'étapes: 10
-- Effet: Réduit de 5% la quantité de carburant nécessaire pour les vaisseaux de transport opérés.
+- Effet: Réduit de 5% la quantité de carburant nécessaire pour les vaisseaux de commerce des lignes commerciales de l'organisation.
 - Nombre d'exemplaires: 6 moins 1 par niveau
 
-##### Astrodynamique rapide (5 niveaux)
+##### Astrodynamique: trajectoires rapides (5 niveaux)
 
 - Prérequis: Le niveau précédent s'il existe et principes avancés d'astrodynamique pour le premier niveau
 - Nombre d'étapes: 10
-- Effet: Augmente la vitesse des vaisseaux de transport possédés de 10.
+- Effet: Augmente de 10% la vitesse des vaisseaux de commerce des lignes commerciales de l'organisation.
 - Nombre d'exemplaires: 6 moins 1 par niveau
 
 ##### Moteurs à fusion nucléaire (2 niveaux)
 
 - Prérequis: Le niveau précédent s'il existe et fusion nucléaire pour le premier 
 - Nombre d'étapes: 10
-- Effet: Augmente la vitesse des vaisseaux de transport construits de 200%
+- Effet: Augmente de 8 la vitesse des vaisseaux de commerce construits par l'organisation et l'efficacité énergétique de leur moteurs de 8.
 - Nombre d'exemplaires: 3 moins 1 par niveau
+
+##### Tuyères à post-combustion active (3 niveaux).
+
+- Prérequis: Le niveau précédent s'il existe. 
+- Nombre d'étapes: 10
+- Effet: Augmente de 2 la vitesse des vaisseaux de commerce construits par l'organisation et réduit de 0.5 l'efficacité énergétique de leurs moteurs.
+- Nombre d'exemplaires: 4 moins 1 par niveau
 
 ##### Coques spatiales efficaces (5 niveaux)
 
 - Prérequis: Le niveau précédent s'il existe.
 - Nombre d'étapes: 10
-- Effet: Augmente le volume des vaisseaux de transport construits de 50
+- Effet: Augmente la capacité des vaisseaux de commerce construits de 100 et leur masse à vide de 5.
 - Nombre d'exemplaires: 6 moins 1 par niveau
 
 ##### Techniques de chiffrement avancées (3 niveaux)
